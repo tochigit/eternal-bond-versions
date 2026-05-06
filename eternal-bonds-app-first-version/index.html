@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Bonds Toolkit - Forge Unbreakable Friendships</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000000 0%, #1a0a14 50%, #000000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://source.unsplash.com/1920x1080/?abstract,pink,black') center/cover;
+            opacity: 0.15;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #FF69B4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #FFC0CB;
+            margin-bottom: 40px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            padding: 100px 0;
+        }
+        
+        .product-card {
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 105, 180, 0.2);
+        }
+        
+        .product-card i {
+            font-size: 3rem;
+            color: #FF69B4;
+            margin-bottom: 20px;
+        }
+        
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .product-card .price {
+            font-size: 2rem;
+            color: #FF69B4;
+            margin: 20px 0;
+            font-weight: 800;
+        }
+        
+        .featured {
+            background: rgba(255, 105, 180, 0.15);
+            border: 2px solid #FF69B4;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-heart"></i>
+                    Eternal Bonds
+                </a>
+                <ul class="nav-links" id="navLinks">
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="glass" style="padding: 60px 40px;">
+                <h1>Eternal Bonds Toolkit</h1>
+                <p class="subtitle">Forge Unbreakable Friendships Across Any Distance</p>
+                <p style="font-size: 1.1rem; margin-bottom: 40px;">
+                    Prompts, Trackers, Ideas & More – Because True Friends Defy Miles
+                </p>
+                <a href="#products" class="btn">
+                    <span>Explore Products</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">Choose Your Toolkit</h2>
+            <p style="text-align: center; color: #FFC0CB; font-size: 1.1rem; margin-bottom: 60px;">
+                Select the perfect package for your long-distance friendship
+            </p>
+            
+            <div class="products-grid">
+                <div class="glass-pink product-card featured" onclick="selectProduct('full-bundle')">
+                    <div style="position: absolute; top: -15px; right: 20px; background: #FF69B4; color: white; padding: 5px 20px; border-radius: 20px; font-weight: 600;">
+                        BEST VALUE
+                    </div>
+                    <i class="fas fa-gift"></i>
+                    <h3>Complete Toolkit</h3>
+                    <p>All 4 components included</p>
+                    <div class="price">₦15,000</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($9.99 USD)</p>
+                    <ul style="text-align: left; margin: 20px 0; list-style: none;">
+                        <li><i class="fas fa-check" style="color: #FF69B4;"></i> Friendship Prompt Journal</li>
+                        <li><i class="fas fa-check" style="color: #FF69B4;"></i> LDR Friendship Tracker</li>
+                        <li><i class="fas fa-check" style="color: #FF69B4;"></i> Virtual Hangout Ideas Pack</li>
+                        <li><i class="fas fa-check" style="color: #FF69B4;"></i> Ultimate Starter Pack</li>
+                    </ul>
+                    <button class="btn" style="width: 100%;">Get Complete Bundle</button>
+                </div>
+
+                <div class="glass product-card" onclick="selectProduct('prompts')">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Prompt Journal</h3>
+                    <p>10-15 pages of thoughtful prompts</p>
+                    <div class="price">₦7,500</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($4.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Buy Now</button>
+                </div>
+
+                <div class="glass product-card" onclick="selectProduct('tracker')">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>LDR Tracker</h3>
+                    <p>Organized grids and calendars</p>
+                    <div class="price">₦7,500</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($4.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Buy Now</button>
+                </div>
+
+                <div class="glass product-card" onclick="selectProduct('ideas')">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Hangout Ideas</h3>
+                    <p>20-30 curated online activities</p>
+                    <div class="price">₦7,500</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($4.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 80px 0; background: rgba(255, 105, 180, 0.05);">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 60px;">Why Choose Eternal Bonds?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div class="glass" style="padding: 30px; text-align: center;">
+                    <i class="fas fa-download" style="font-size: 2.5rem; color: #FF69B4; margin-bottom: 15px;"></i>
+                    <h3>Instant Download</h3>
+                    <p style="color: rgba(255,255,255,0.8);">Get your files immediately after payment verification</p>
+                </div>
+                <div class="glass" style="padding: 30px; text-align: center;">
+                    <i class="fas fa-shield-alt" style="font-size: 2.5rem; color: #FF69B4; margin-bottom: 15px;"></i>
+                    <h3>Secure Payment</h3>
+                    <p style="color: rgba(255,255,255,0.8);">Bank transfer with automated verification</p>
+                </div>
+                <div class="glass" style="padding: 30px; text-align: center;">
+                    <i class="fas fa-infinity" style="font-size: 2.5rem; color: #FF69B4; margin-bottom: 15px;"></i>
+                    <h3>Lifetime Access</h3>
+                    <p style="color: rgba(255,255,255,0.8);">Download anytime from your dashboard</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #000000; padding: 40px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p>&copy; 2026 Eternal Bonds – All Rights Reserved</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        function updateNav() {
+            const navLinks = document.getElementById('navLinks');
+            const user = auth.getCurrentUser();
+
+            if (user) {
+                navLinks.innerHTML = `
+                    <li><a href="pages/dashboard.html">Dashboard</a></li>
+                    <li><a href="pages/downloads.html">My Downloads</a></li>
+                    <li><a href="#" onclick="auth.logout(); return false;">Logout</a></li>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <li><a href="pages/login.html">Login</a></li>
+                    <li><a href="pages/signup.html" class="btn" style="padding: 10px 25px;">Sign Up</a></li>
+                `;
+            }
+        }
+
+        function selectProduct(productId) {
+            if (!auth.isLoggedIn()) {
+                showAlert('Please login or sign up to purchase products', 'warning');
+                setTimeout(() => {
+                    window.location.href = 'pages/login.html?redirect=' + productId;
+                }, 1500);
+                return;
+            }
+            window.location.href = 'pages/product.html?id=' + productId;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNav();
+        });
+    </script>
+</body>
+</html>

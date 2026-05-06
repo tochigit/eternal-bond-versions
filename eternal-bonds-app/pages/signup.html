@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Eternal Bonds</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a0a14 50%, #000000 100%);
+        }
+        
+        .auth-container {
+            max-width: 500px;
+            width: 90%;
+            padding: 50px 40px;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .auth-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 0%, #FF69B4 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass auth-container">
+        <div class="auth-header">
+            <a href="../index.html" style="color: #FF69B4; text-decoration: none; font-size: 2rem;">
+                <i class="fas fa-heart"></i>
+            </a>
+            <h1>Create Account</h1>
+            <p style="color: #FFC0CB;">Join Eternal Bonds today</p>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Create a password" minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" required placeholder="Confirm your password">
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">
+                <span id="submitText">Create Account</span>
+                <span id="submitLoading" style="display: none;" class="loading"></span>
+            </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 30px; color: rgba(255,255,255,0.7);">
+            Already have an account? 
+            <a href="login.html" style="color: #FF69B4; text-decoration: none; font-weight: 600;">Login</a>
+        </p>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        requireGuest();
+
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            document.getElementById('submitText').style.display = 'none';
+            document.getElementById('submitLoading').style.display = 'inline-block';
+
+            try {
+                const user = auth.signup(email, password, fullName);
+                auth.login(email, password);
+                showAlert('Account created successfully! Redirecting...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = '../index.html';
+                }, 1500);
+
+            } catch (error) {
+                showAlert(error.message, 'error');
+                document.getElementById('submitText').style.display = 'inline';
+                document.getElementById('submitLoading').style.display = 'none';
+            }
+        });
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} show`;
+            alertDiv.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            
+            const container = document.getElementById('alertContainer');
+            container.innerHTML = '';
+            container.appendChild(alertDiv);
+        }
+    </script>
+</body>
+</html>

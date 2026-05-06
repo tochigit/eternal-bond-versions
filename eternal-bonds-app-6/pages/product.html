@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase - Eternal Bonds</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <style>
+        body {
+            padding-top: 80px;
+        }
+        
+        .product-header {
+            padding: 60px 0;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.1) 0%, rgba(255, 105, 180, 0.05) 100%);
+        }
+        
+        .bank-option {
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bank-option:hover {
+            background: rgba(255, 105, 180, 0.2);
+            transform: translateX(10px);
+        }
+        
+        .bank-option.selected {
+            background: rgba(255, 105, 180, 0.2);
+            border: 2px solid #FF69B4;
+        }
+        
+        .copy-btn {
+            padding: 8px 15px;
+            background: rgba(255, 105, 180, 0.2);
+            border: 1px solid #FF69B4;
+            border-radius: 10px;
+            color: #FF69B4;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #FF69B4;
+            color: white;
+        }
+        
+        .upload-area {
+            border: 2px dashed #FF69B4;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            background: rgba(255, 105, 180, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="container">
+            <div class="nav-content">
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-heart"></i>
+                    Eternal Bonds
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="#" onclick="auth.logout(); return false;">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="product-header">
+        <div class="container" style="text-align: center;">
+            <h1 id="productName" style="font-size: 3rem; margin-bottom: 15px;">Loading...</h1>
+            <p id="productDesc" style="font-size: 1.2rem; color: #FFC0CB;"></p>
+            <div id="productPrice" style="font-size: 2.5rem; color: #FF69B4; font-weight: 800; margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <div class="container" style="padding: 60px 20px;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <!-- Step 1: Bank Transfer -->
+            <div id="step1" style="display: none;">
+                <h2 style="font-size: 2rem; margin-bottom: 30px;">
+                    <i class="fas fa-university"></i> Step 1: Make Bank Transfer
+                </h2>
+                
+                <div class="glass" style="padding: 30px; margin: 30px 0; border-left: 4px solid #FF69B4;">
+                    <h3 style="color: #FF69B4; margin-bottom: 20px;">
+                        <i class="fas fa-info-circle"></i> Payment Instructions
+                    </h3>
+                    <ol style="line-height: 2;">
+                        <li>Choose one bank account below</li>
+                        <li>Transfer exact amount shown</li>
+                        <li>Take screenshot of confirmation</li>
+                        <li>Upload screenshot below</li>
+                        <li>Wait for admin verification (5-30 minutes)</li>
+                    </ol>
+                </div>
+
+                <h3 style="margin: 30px 0 20px;">Select Bank Account:</h3>
+                
+                <div class="glass bank-option" id="bank1" onclick="selectBank('primary')">
+                    <h3 style="color: #FF69B4; margin-bottom: 10px;">
+                        <i class="fas fa-check-circle" id="check1" style="display: none;"></i>
+                        Option 1: PalmPay
+                    </h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <div>
+                            <p style="color: rgba(255,255,255,0.7); margin-bottom: 5px;">Account Number</p>
+                            <p style="font-size: 1.5rem; font-weight: 800;">9166177847</p>
+                        </div>
+                        <button class="copy-btn" onclick="copyToClipboard('9166177847'); event.stopPropagation();">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass bank-option" id="bank2" onclick="selectBank('secondary')">
+                    <h3 style="color: #FF69B4; margin-bottom: 10px;">
+                        <i class="fas fa-check-circle" id="check2" style="display: none;"></i>
+                        Option 2: UBA
+                    </h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <div>
+                            <p style="color: rgba(255,255,255,0.7); margin-bottom: 5px;">Account Number</p>
+                            <p style="font-size: 1.5rem; font-weight: 800;">2356575683</p>
+                        </div>
+                        <button class="copy-btn" onclick="copyToClipboard('2356575683'); event.stopPropagation();">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7); margin-top: 10px;">United Bank of Africa</p>
+                </div>
+
+                <button class="btn" style="width: 100%; margin-top: 30px;" onclick="proceedToUpload()">
+                    I've Made the Transfer <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Step 2: Upload Proof -->
+            <div id="step2" style="display: none;">
+                <h2 style="font-size: 2rem; margin-bottom: 30px;">
+                    <i class="fas fa-upload"></i> Step 2: Upload Payment Proof
+                </h2>
+                
+                <div class="glass upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 4rem; color: #FF69B4; margin-bottom: 15px;"></i>
+                    <h3>Drop your screenshot here</h3>
+                    <p style="color: rgba(255,255,255,0.7); margin: 15px 0;">or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">
+                        Choose File
+                    </button>
+                </div>
+
+                <div id="previewContainer" style="display: none; margin-top: 30px; text-align: center;">
+                    <h3 style="margin-bottom: 15px;">Preview:</h3>
+                    <img id="preview" style="max-width: 100%; max-height: 400px; border-radius: 15px;">
+                    <button class="btn btn-secondary" style="margin-top: 20px;" onclick="removeFile()">
+                        <i class="fas fa-times"></i> Remove
+                    </button>
+                </div>
+
+                <button class="btn" id="submitBtn" style="width: 100%; margin-top: 30px; display: none;" onclick="submitPaymentProof()">
+                    Submit Payment Proof <i class="fas fa-check"></i>
+                </button>
+                
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 15px;" onclick="goBackToStep1()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div id="step3" style="display: none; text-align: center;">
+                <div class="glass" style="padding: 60px 40px;">
+                    <i class="fas fa-clock" style="font-size: 5rem; color: #ff9800; margin-bottom: 20px;"></i>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Payment Proof Submitted!</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                        Your payment is being verified by our admin.
+                        <br>This usually takes 5-30 minutes.
+                        <br><br>
+                        You'll be able to download once approved!
+                    </p>
+                    <a href="dashboard.html" class="btn">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        if (!requireAuth()) throw new Error('Authentication required');
+
+        const user = auth.getCurrentUser();
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        const existingOrderId = urlParams.get('order');
+        
+        let currentOrder = null;
+        let selectedBank = null;
+        let paymentProofFile = null;
+
+        const product = PRODUCTS[productId];
+        if (!product) window.location.href = '../index.html';
+
+        document.getElementById('productName').textContent = product.name;
+        document.getElementById('productDesc').textContent = product.description;
+        document.getElementById('productPrice').textContent = '₦' + product.priceNGN.toLocaleString();
+
+        if (existingOrderId) {
+            currentOrder = payment.getOrder(existingOrderId);
+            if (currentOrder && currentOrder.status === 'pending') {
+                document.getElementById('step1').style.display = 'block';
+            } else if (currentOrder && currentOrder.status === 'verifying') {
+                document.getElementById('step3').style.display = 'block';
+            } else {
+                createNewOrder();
+            }
+        } else {
+            createNewOrder();
+        }
+
+        function createNewOrder() {
+            currentOrder = payment.createOrder(productId, user.email);
+            document.getElementById('step1').style.display = 'block';
+            window.history.pushState({}, '', `product.html?id=${productId}&order=${currentOrder.id}`);
+        }
+
+        function selectBank(bank) {
+            selectedBank = bank;
+            document.getElementById('bank1').classList.remove('selected');
+            document.getElementById('bank2').classList.remove('selected');
+            document.getElementById('check1').style.display = 'none';
+            document.getElementById('check2').style.display = 'none';
+            
+            if (bank === 'primary') {
+                document.getElementById('bank1').classList.add('selected');
+                document.getElementById('check1').style.display = 'inline-block';
+            } else {
+                document.getElementById('bank2').classList.add('selected');
+                document.getElementById('check2').style.display = 'inline-block';
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showAlert('Account number copied!', 'success');
+            });
+        }
+
+        function proceedToUpload() {
+            if (!selectedBank) {
+                showAlert('Please select a bank account first', 'warning');
+                return;
+            }
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+        }
+
+        function goBackToStep1() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+        }
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        function handleFiles(files) {
+            if (files.length === 0) return;
+            
+            const file = files[0];
+            if (!file.type.startsWith('image/')) {
+                showAlert('Please upload an image file', 'error');
+                return;
+            }
+
+            paymentProofFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('preview').src = e.target.result;
+                document.getElementById('previewContainer').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeFile() {
+            paymentProofFile = null;
+            document.getElementById('previewContainer').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'none';
+            fileInput.value = '';
+        }
+
+        async function submitPaymentProof() {
+            if (!paymentProofFile) {
+                showAlert('Please upload a payment proof', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> Submitting...';
+
+            try {
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const proofData = {
+                        fileName: paymentProofFile.name,
+                        fileType: paymentProofFile.type,
+                        data: e.target.result,
+                        bank: selectedBank,
+                        uploadedAt: new Date().toISOString()
+                    };
+
+                    // ═══════════════════════════════════════════════════════
+                    // REAL BUSINESS MODE - NO AUTO APPROVAL!
+                    // ═══════════════════════════════════════════════════════
+                    // Payment stays in "verifying" status until admin approves
+                    // Admin must check bank account and manually approve
+                    // ═══════════════════════════════════════════════════════
+                    
+                    payment.uploadPaymentProof(currentOrder.id, proofData);
+                    
+                    // Show success message
+                    document.getElementById('step2').style.display = 'none';
+                    document.getElementById('step3').style.display = 'block';
+                };
+                reader.readAsDataURL(paymentProofFile);
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Submit Payment Proof <i class="fas fa-check"></i>';
+            }
+        }
+    </script>
+</body>
+</html>

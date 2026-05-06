@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Bonds Toolkit - Forge Unbreakable Friendships</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #FF69B4;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000000 0%, #1a0a14 50%, #000000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 105, 180, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #FF69B4 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #FFC0CB;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Floating Hearts Animation */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 105, 180, 0.3);
+            animation: floatHeart 15s linear infinite;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            padding: 100px 0;
+        }
+        
+        .product-card {
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .product-card:hover::before {
+            width: 500px;
+            height: 500px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+        }
+        
+        .product-card i {
+            font-size: 3.5rem;
+            color: #FF69B4;
+            margin-bottom: 20px;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .product-card .price {
+            font-size: 2rem;
+            color: #FF69B4;
+            margin: 20px 0;
+            font-weight: 800;
+        }
+        
+        .featured {
+            background: rgba(255, 105, 180, 0.15);
+            border: 2px solid #FF69B4;
+            position: relative;
+        }
+        
+        .featured::after {
+            content: '⭐';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 2rem;
+            animation: spin 3s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 120px 0;
+            background: linear-gradient(180deg, #000000 0%, #0a0005 100%);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #FF69B4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #FFC0CB;
+            font-size: 1.2rem;
+            margin-bottom: 80px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 105, 180, 0.05);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #FF69B4 0%, #ff1493 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            padding: 120px 0;
+            background: rgba(255, 105, 180, 0.02);
+            position: relative;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .testimonial-card {
+            padding: 40px;
+            border-left: 4px solid #FF69B4;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 6rem;
+            color: rgba(255, 105, 180, 0.1);
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF69B4 0%, #ff1493 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: #FF69B4;
+        }
+        
+        .author-info p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            color: #FFD700;
+            margin-top: 15px;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.1) 0%, rgba(255, 105, 180, 0.05) 100%);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            position: relative;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #FF69B4;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #FFC0CB;
+            font-size: 1.1rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #1a0a14 0%, #000000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 105, 180, 0.15) 0%, transparent 70%);
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-content p {
+            font-size: 1.3rem;
+            color: #FFC0CB;
+            margin-bottom: 40px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #000000;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 105, 180, 0.2);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-about h3 {
+            color: #FF69B4;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 105, 180, 0.1);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FF69B4;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #FF69B4;
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .footer-section h4 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #FF69B4;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .footer-payment {
+            margin-top: 15px;
+        }
+        
+        .payment-info {
+            display: inline-block;
+            background: rgba(255, 105, 180, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF69B4 0%, #ff1493 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.6);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-heart"></i>
+                    Eternal Bonds
+                </a>
+                <ul class="nav-links" id="navLinks"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-hearts"></div>
+        <div class="hero-content">
+            <div class="glass" style="padding: 60px 40px;" data-aos="zoom-in">
+                <h1>Eternal Bonds Toolkit</h1>
+                <p class="subtitle">Forge Unbreakable Friendships Across Any Distance</p>
+                <p style="font-size: 1.1rem; margin-bottom: 40px; color: rgba(255, 255, 255, 0.9);">
+                    Prompts, Trackers, Ideas & More – Because True Friends Defy Miles
+                </p>
+                <a href="#products" class="btn" data-aos="fade-up" data-aos-delay="200">
+                    <span>Explore Products</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Deep Prompts</span>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Activity Ideas</span>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Downloads</span>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Instant Access</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Choose Your Toolkit</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Select the perfect package for your long-distance friendship
+            </p>
+            
+            <div class="products-grid">
+                <div class="glass-pink product-card featured" onclick="selectProduct('full-bundle')" data-aos="fade-up" data-aos-delay="0">
+                    <div style="position: absolute; top: -15px; right: 20px; background: #FF69B4; color: white; padding: 5px 20px; border-radius: 20px; font-weight: 600;">
+                        BEST VALUE
+                    </div>
+                    <i class="fas fa-gift"></i>
+                    <h3>Complete Toolkit</h3>
+                    <p>All 4 components included</p>
+                    <div class="price">₦15,000</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($9.99 USD)</p>
+                    <ul style="text-align: left; margin: 20px 0; list-style: none;">
+                        <li><i class="fas fa-check" style="color: #FF69B4;"></i> Friendship Prompt Journal</li>
+                        <li><i class="fas fa-check" style="color: #FF69B4;"></i> LDR Friendship Tracker</li>
+                        <li><i class="fas fa-check" style="color: #FF69B4;"></i> Virtual Hangout Ideas Pack</li>
+                        <li><i class="fas fa-check" style="color: #FF69B4;"></i> Ultimate Starter Pack</li>
+                    </ul>
+                    <button class="btn" style="width: 100%;">Get Complete Bundle</button>
+                </div>
+
+                <div class="glass product-card" onclick="selectProduct('prompts')" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Prompt Journal</h3>
+                    <p>15 pages of thoughtful prompts</p>
+                    <div class="price">₦7,500</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($4.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Buy Now</button>
+                </div>
+
+                <div class="glass product-card" onclick="selectProduct('tracker')" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>LDR Tracker</h3>
+                    <p>Organized grids and calendars</p>
+                    <div class="price">₦7,500</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($4.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Buy Now</button>
+                </div>
+
+                <div class="glass product-card" onclick="selectProduct('ideas')" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Hangout Ideas</h3>
+                    <p>30+ curated online activities</p>
+                    <div class="price">₦7,500</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($4.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Buy Now</button>
+                </div>
+                
+                <div class="glass product-card" onclick="selectProduct('prompts')" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-comments"></i>
+                    <h3>Starter Pack</h3>
+                    <p>Condensed essentials to begin</p>
+                    <div class="price">₦5,000</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($3.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px;">Buy Now</button>
+                </div>
+                
+                <div class="glass product-card" onclick="showComingSoon()" data-aos="fade-up" data-aos-delay="500">
+                    <div style="position: absolute; top: 10px; right: 10px; background: #ff9800; color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                        COMING SOON
+                    </div>
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Monthly Challenges</h3>
+                    <p>12-month friendship challenge pack</p>
+                    <div class="price">₦10,000</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($6.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px; opacity: 0.6;">Notify Me</button>
+                </div>
+                
+                <div class="glass product-card" onclick="showComingSoon()" data-aos="fade-up" data-aos-delay="600">
+                    <div style="position: absolute; top: 10px; right: 10px; background: #ff9800; color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                        COMING SOON
+                    </div>
+                    <i class="fas fa-envelope-open-text"></i>
+                    <h3>Letter Templates</h3>
+                    <p>Pre-written letters for any occasion</p>
+                    <div class="price">₦6,000</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($3.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px; opacity: 0.6;">Notify Me</button>
+                </div>
+                
+                <div class="glass product-card" onclick="showComingSoon()" data-aos="fade-up" data-aos-delay="700">
+                    <div style="position: absolute; top: 10px; right: 10px; background: #ff9800; color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                        COMING SOON
+                    </div>
+                    <i class="fas fa-microphone"></i>
+                    <h3>Podcast Scripts</h3>
+                    <p>Create your friendship podcast together</p>
+                    <div class="price">₦8,500</div>
+                    <p style="font-size: 0.9rem; color: rgba(255,255,255,0.8);">($5.99 USD)</p>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 20px; opacity: 0.6;">Notify Me</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prompts Preview Section -->
+    <section class="prompts-section" id="prompts-preview" style="padding: 120px 0; background: linear-gradient(180deg, #0a0005 0%, #000000 100%);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">15+ Deep Conversation Prompts</h2>
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Why Choose Eternal Bonds?</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Everything you need to keep your friendship strong across any distance
+            </p>
+            
+            <div class="features-grid">
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Instant Download</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Get your files immediately after payment verification. No waiting, no hassle – start strengthening your friendship right away.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Bank transfer with automated verification. Your transactions are safe and protected every step of the way.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Lifetime Access</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Download anytime from your dashboard. Lost your files? No problem – re-download whenever you need them.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Thoughtfully Crafted</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Every prompt, tracker, and idea designed specifically for long-distance friendships. Quality over quantity.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Access from any device – phone, tablet, or computer. Your friendship tools, wherever you go.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <h3>Print Ready PDFs</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        High-quality PDFs optimized for printing. Create physical copies to keep your friendship tangible.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prompts Preview Section -->
+    <section class="prompts-section" id="prompts-preview" style="padding: 120px 0; background: linear-gradient(180deg, #0a0005 0%, #000000 100%);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">15+ Deep Conversation Prompts</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Spark meaningful conversations that strengthen your bond
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 60px;">
+                <div class="glass" style="padding: 30px; border-left: 4px solid #FF69B4;" data-aos="fade-up" data-aos-delay="0">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px;">💭 The Distance Strength Test</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        "Describe a specific moment when our distance actually made our bond stronger. What happened, and what did it teach you?"
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; border-left: 4px solid #FF69B4;" data-aos="fade-up" data-aos-delay="100">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px;">🌟 Shared Dreams</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        "What's a shared dream or goal we can chase together from different places? How can we support each other?"
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; border-left: 4px solid #FF69B4;" data-aos="fade-up" data-aos-delay="200">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px;">💕 The Gratitude Exchange</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        "Tell me three specific things about our friendship that you're grateful for that you might not have said out loud."
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; border-left: 4px solid #FF69B4;" data-aos="fade-up" data-aos-delay="0">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px;">🎬 Memory Lane</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        "What's your favorite memory of us together? Describe it in vivid detail - what we did, how you felt, why it stands out."
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; border-left: 4px solid #FF69B4;" data-aos="fade-up" data-aos-delay="100">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px;">🔮 Future Reunion Vision</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        "When we finally see each other in person next, what adventure do you want us to have together? Plan it in detail!"
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; border-left: 4px solid #FF69B4;" data-aos="fade-up" data-aos-delay="200">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px;">🤝 Support System Check</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        "What's something you're struggling with right now that I don't know about? How can I best support you from here?"
+                    </p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;" data-aos="fade-up">
+                <p style="color: #FFC0CB; font-size: 1.2rem; margin-bottom: 20px;">+ 9 more prompts in the complete journal!</p>
+                <a href="#products" class="btn">Get the Full Prompt Journal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Ideas Preview Section -->
+    <section class="ideas-section" id="ideas-preview" style="padding: 120px 0; background: rgba(255, 105, 180, 0.02);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">30+ Virtual Hangout Ideas</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Creative ways to spend quality time together online
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px;">
+                <div class="glass-pink" style="padding: 30px; text-align: center;" data-aos="zoom-in" data-aos-delay="0">
+                    <i class="fas fa-couch" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 20px;">Chill & Relaxing</h3>
+                    <ul style="list-style: none; text-align: left; line-height: 2.2;">
+                        <li>🎬 Sync-Watch Movie Night</li>
+                        <li>☕ Virtual Coffee Date</li>
+                        <li>📚 Parallel Play Session</li>
+                        <li>⭐ Stargazing Together</li>
+                        <li>🧘 Meditation or Yoga</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-pink" style="padding: 30px; text-align: center;" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-gamepad" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 20px;">Energetic & Fun</h3>
+                    <ul style="list-style: none; text-align: left; line-height: 2.2;">
+                        <li>🎮 Online Game Tournament</li>
+                        <li>🔐 Virtual Escape Room</li>
+                        <li>💃 Dance Party</li>
+                        <li>💪 Workout Challenge</li>
+                        <li>🎤 Karaoke Night</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-pink" style="padding: 30px; text-align: center;" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-palette" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 20px;">Creative & Artistic</h3>
+                    <ul style="list-style: none; text-align: left; line-height: 2.2;">
+                        <li>🎵 Collaborative Playlist</li>
+                        <li>🎨 Virtual Art Class</li>
+                        <li>📸 Photo Challenge</li>
+                        <li>✍️ Write a Story Together</li>
+                        <li>🎭 DIY Craft Night</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-pink" style="padding: 30px; text-align: center;" data-aos="zoom-in" data-aos-delay="0">
+                    <i class="fas fa-book-reader" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 20px;">Learning & Growth</h3>
+                    <ul style="list-style: none; text-align: left; line-height: 2.2;">
+                        <li>📖 Book Club for Two</li>
+                        <li>🗣️ Language Learning</li>
+                        <li>💻 Online Course Together</li>
+                        <li>🎓 Documentary & Discuss</li>
+                        <li>🎤 TED Talk Tuesdays</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-pink" style="padding: 30px; text-align: center;" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-utensils" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 20px;">Food & Cooking</h3>
+                    <ul style="list-style: none; text-align: left; line-height: 2.2;">
+                        <li>🍽️ Virtual Dinner Date</li>
+                        <li>👨‍🍳 Cook-Along Session</li>
+                        <li>🧁 Baking Competition</li>
+                        <li>🍹 Cocktail Mixology</li>
+                        <li>🥗 Recipe Exchange</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-pink" style="padding: 30px; text-align: center;" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-gift" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 20px;">Special Occasions</h3>
+                    <ul style="list-style: none; text-align: left; line-height: 2.2;">
+                        <li>🎂 Virtual Birthday Party</li>
+                        <li>🎊 New Year's Countdown</li>
+                        <li>🎁 Holiday Gift Exchange</li>
+                        <li>🎭 Museum/Concert Tour</li>
+                        <li>✈️ Plan Future Trip</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;" data-aos="fade-up">
+                <p style="color: #FFC0CB; font-size: 1.2rem; margin-bottom: 20px;">+ Detailed instructions for each activity!</p>
+                <a href="#products" class="btn">Get the Complete Ideas Pack</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">What People Are Saying</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Real stories from friends who've strengthened their bonds
+            </p>
+            
+            <div class="testimonials-grid">
+                <div class="glass testimonial-card" data-aos="fade-up" data-aos-delay="0">
+                    <p class="testimonial-text">
+                        "The prompts helped us have conversations we never would have had otherwise. After 3 years of friendship, I learned things about my best friend I never knew. This toolkit is a game-changer!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Amara & Chioma</h4>
+                            <p>Friends for 3 years • Lagos & London</p>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="glass testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <p class="testimonial-text">
+                        "The virtual hangout ideas saved our friendship during lockdown. We've tried over 20 activities and each one brought us closer. Worth every naira!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">T</div>
+                        <div class="author-info">
+                            <h4>Tunde & Emeka</h4>
+                            <p>Childhood Friends • Abuja & Toronto</p>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="glass testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <p class="testimonial-text">
+                        "I love the tracker! Seeing our connection streak grow each month motivates us to stay in touch. Simple but incredibly effective at keeping us accountable."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <h4>Sarah & Blessing</h4>
+                            <p>College Besties • Port Harcourt & New York</p>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" style="padding: 120px 0; background: linear-gradient(180deg, #000000 0%, #0a0005 100%);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Frequently Asked Questions</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Everything you need to know about Eternal Bonds Toolkit
+            </p>
+            
+            <div style="max-width: 900px; margin: 60px auto 0;">
+                <div class="glass" style="padding: 30px; margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="0">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-question-circle"></i> How do I receive my products after purchase?
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        After your payment is verified (usually within 5-30 minutes), you'll get instant access to download your products from your dashboard. You can download them unlimited times!
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="100">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-question-circle"></i> What payment methods do you accept?
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        We accept bank transfers to PalmPay (9166177847) or UBA (2356575683). Simply make your transfer, upload a screenshot, and we'll verify your payment quickly.
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="200">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-question-circle"></i> Can I print the PDFs?
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Absolutely! All our PDFs are print-ready and optimized for both digital and physical use. Print as many copies as you need for personal use.
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="300">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-question-circle"></i> What if I lose my downloaded files?
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        No worries! You have lifetime access. Just log back into your account and re-download your products anytime from the downloads page.
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="400">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-question-circle"></i> Is there a refund policy?
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Due to the digital nature of our products, all sales are final. However, if you experience any issues with your purchase, please contact us and we'll help resolve it!
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px; margin-bottom: 20px;" data-aos="fade-up" data-aos-delay="500">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-question-circle"></i> Do you offer discounts for multiple purchases?
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Yes! Our Complete Toolkit Bundle gives you all 4 products for ₦15,000 instead of ₦30,000 if bought separately. That's 50% off!
+                    </p>
+                </div>
+                
+                <div class="glass" style="padding: 30px;" data-aos="fade-up" data-aos-delay="600">
+                    <h3 style="color: #FF69B4; margin-bottom: 15px; font-size: 1.3rem;">
+                        <i class="fas fa-question-circle"></i> Can I use these products with multiple friends?
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Definitely! Use our prompts, trackers, and ideas with as many friends as you want. They're designed to work for all your long-distance friendships.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="padding: 120px 0; background: rgba(255, 105, 180, 0.02);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Have questions? We'd love to hear from you!
+            </p>
+            
+            <div style="max-width: 800px; margin: 60px auto 0;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 60px;">
+                    <div class="glass" style="padding: 40px; text-align: center;" data-aos="zoom-in" data-aos-delay="0">
+                        <i class="fas fa-envelope" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                        <h3 style="margin-bottom: 15px;">Email Us</h3>
+                        <p style="color: #FFC0CB;">support@eternalbonds.com</p>
+                        <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 10px;">We reply within 24 hours</p>
+                    </div>
+                    
+                    <div class="glass" style="padding: 40px; text-align: center;" data-aos="zoom-in" data-aos-delay="100">
+                        <i class="fas fa-comments" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                        <h3 style="margin-bottom: 15px;">Live Chat</h3>
+                        <p style="color: #FFC0CB;">Available 9 AM - 9 PM WAT</p>
+                        <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 10px;">Instant support</p>
+                    </div>
+                    
+                    <div class="glass" style="padding: 40px; text-align: center;" data-aos="zoom-in" data-aos-delay="200">
+                        <i class="fab fa-whatsapp" style="font-size: 3rem; color: #FF69B4; margin-bottom: 20px;"></i>
+                        <h3 style="margin-bottom: 15px;">WhatsApp</h3>
+                        <p style="color: #FFC0CB;">+234 XXX XXX XXXX</p>
+                        <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 10px;">Quick responses</p>
+                    </div>
+                </div>
+                
+                <div class="glass-pink" style="padding: 50px 40px; text-align: center;" data-aos="fade-up">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Send Us a Message</h3>
+                    <form style="max-width: 600px; margin: 0 auto;">
+                        <div class="form-group" style="text-align: left;">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group" style="text-align: left;">
+                            <label for="contact-email">Your Email</label>
+                            <input type="email" id="contact-email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group" style="text-align: left;">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" placeholder="What's this about?" required>
+                        </div>
+                        
+                        <div class="form-group" style="text-align: left;">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="6" placeholder="Tell us what's on your mind..." required style="resize: vertical;"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%; margin-top: 20px;" onclick="submitContactForm(event)">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Why Choose Eternal Bonds?</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Everything you need to keep your friendship strong across any distance
+            </p>
+            
+            <div class="features-grid">
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Instant Download</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Get your files immediately after payment verification. No waiting, no hassle – start strengthening your friendship right away.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Bank transfer with automated verification. Your transactions are safe and protected every step of the way.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>Lifetime Access</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Download anytime from your dashboard. Lost your files? No problem – re-download whenever you need them.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Thoughtfully Crafted</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Every prompt, tracker, and idea designed specifically for long-distance friendships. Quality over quantity.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        Access from any device – phone, tablet, or computer. Your friendship tools, wherever you go.
+                    </p>
+                </div>
+                
+                <div class="glass feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <h3>Print Ready PDFs</h3>
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        High-quality PDFs optimized for printing. Create physical copies to keep your friendship tangible.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">What People Are Saying</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Real stories from friends who've strengthened their bonds
+            </p>
+            
+            <div class="testimonials-grid">
+                <div class="glass testimonial-card" data-aos="fade-up" data-aos-delay="0">
+                    <p class="testimonial-text">
+                        "The prompts helped us have conversations we never would have had otherwise. After 3 years of friendship, I learned things about my best friend I never knew. This toolkit is a game-changer!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Amara & Chioma</h4>
+                            <p>Friends for 3 years • Lagos & London</p>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="glass testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <p class="testimonial-text">
+                        "The virtual hangout ideas saved our friendship during lockdown. We've tried over 20 activities and each one brought us closer. Worth every naira!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">T</div>
+                        <div class="author-info">
+                            <h4>Tunde & Emeka</h4>
+                            <p>Childhood Friends • Abuja & Toronto</p>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="glass testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <p class="testimonial-text">
+                        "I love the tracker! Seeing our connection streak grow each month motivates us to stay in touch. Simple but incredibly effective at keeping us accountable."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <h4>Sarah & Blessing</h4>
+                            <p>College Besties • Port Harcourt & New York</p>
+                        </div>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content" data-aos="zoom-in">
+            <h2>Ready to Strengthen Your Bond?</h2>
+            <p>Join hundreds of friends who've already transformed their long-distance friendships</p>
+            <a href="#products" class="btn" style="padding: 20px 50px; font-size: 1.2rem;">
+                Get Started Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3><i class="fas fa-heart"></i> Eternal Bonds</h3>
+                    <p>
+                        We believe that distance should never weaken true friendship. Our toolkit provides everything you need to maintain and deepen your bonds, no matter how many miles apart you are.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#products">Complete Bundle</a></li>
+                        <li><a href="#products">Prompt Journal</a></li>
+                        <li><a href="#products">LDR Tracker</a></li>
+                        <li><a href="#products">Hangout Ideas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="pages/login.html">Login</a></li>
+                        <li><a href="pages/signup.html">Sign Up</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Payment Info</h4>
+                    <ul class="footer-links">
+                        <li style="color: rgba(255,255,255,0.9); margin-bottom: 10px;">
+                            <i class="fas fa-university" style="color: #FF69B4;"></i> PalmPay
+                            <br><strong style="color: #FF69B4;">9166177847</strong>
+                        </li>
+                        <li style="color: rgba(255,255,255,0.9);">
+                            <i class="fas fa-university" style="color: #FF69B4;"></i> UBA
+                            <br><strong style="color: #FF69B4;">2356575683</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Eternal Bonds – All Rights Reserved</p>
+                <div class="footer-payment">
+                    <span class="payment-info">
+                        <i class="fas fa-lock"></i> Secure Bank Transfer
+                    </span>
+                    <span class="payment-info">
+                        <i class="fas fa-shield-alt"></i> Safe & Protected
+                    </span>
+                    <span class="payment-info">
+                        <i class="fas fa-check-circle"></i> Verified Payments
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const heartsContainer = document.querySelector('.floating-hearts');
+            const heartCount = 10;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Scroll to top functionality
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Update navigation
+        function updateNav() {
+            const navLinks = document.getElementById('navLinks');
+            const user = auth.getCurrentUser();
+
+            if (user) {
+                navLinks.innerHTML = `
+                    <li><a href="pages/dashboard.html">Dashboard</a></li>
+                    <li><a href="pages/downloads.html">My Downloads</a></li>
+                    <li><a href="#" onclick="auth.logout(); return false;">Logout</a></li>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#prompts-preview">Prompts</a></li>
+                    <li><a href="#ideas-preview">Ideas</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="pages/login.html">Login</a></li>
+                    <li><a href="pages/signup.html" class="btn" style="padding: 10px 25px;">Sign Up</a></li>
+                `;
+            }
+        }
+
+        // Product selection
+        function selectProduct(productId) {
+            if (!auth.isLoggedIn()) {
+                showAlert('Please login or sign up to purchase products', 'warning');
+                setTimeout(() => {
+                    window.location.href = 'pages/login.html?redirect=' + productId;
+                }, 1500);
+                return;
+            }
+            window.location.href = 'pages/product.html?id=' + productId;
+        }
+        
+        // Coming soon products
+        function showComingSoon() {
+            showAlert('This product is coming soon! Sign up to get notified when it launches.', 'warning');
+        }
+        
+        // Contact form submission
+        function submitContactForm(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+            
+            if (!name || !email || !subject || !message) {
+                showAlert('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // In production, this would send to your backend/email service
+            console.log('Contact form submitted:', { name, email, subject, message });
+            
+            showAlert('Message sent successfully! We\'ll get back to you within 24 hours.', 'success');
+            
+            // Clear form
+            document.getElementById('contact-name').value = '';
+            document.getElementById('contact-email').value = '';
+            document.getElementById('contact-subject').value = '';
+            document.getElementById('contact-message').value = '';
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            createFloatingHearts();
+            updateNav();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
